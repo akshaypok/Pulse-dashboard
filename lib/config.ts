@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 export type Platform = 'wordpress' | 'nextjs-headless' | 'shopify' | 'nextjs' | 'other';
@@ -26,7 +26,7 @@ export const DATA_DIR = process.env.DATA_DIR
 
 export function loadSites(): SiteConfig[] {
   const file = path.join(DATA_DIR, 'sites.config.json');
-  const cfg = JSON.parse(readFileSync(file, 'utf8')) as { sites: SiteConfig[] };
+  const raw = process.env.SITES_CONFIG || (existsSync(file) ? readFileSync(file, 'utf8') : ''); if (!raw.trim()) return []; const cfg = JSON.parse(raw) as { sites: SiteConfig[] };
   return cfg.sites.map((s) => ({
     ...s,
     enabled: s.enabled !== false,
