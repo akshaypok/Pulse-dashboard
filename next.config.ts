@@ -1,8 +1,9 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The app reads data/ and SQLite at runtime from the Node server; nothing to bundle for the browser.
-  poweredByHeader: false,
+  output: "export",
+  images: { unoptimized: true },
+  basePath: "/pulse-dashboard",
 };
 
 export default nextConfig;
